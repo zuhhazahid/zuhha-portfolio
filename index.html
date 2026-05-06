@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zuhha Zahid — UI/UX Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0a0a0f;--dark:#101018;--card:#16161f;
+  --pink:#c8304f;--dpink:#9e1f3a;--purple:#6d28d9;--lpu:#a78bfa;
+  --orange:#f59e0b;--cream:#fdf6ee;--white:#f9f9fb;
+  --muted:#6b7280;--border:rgba(255,255,255,0.07);
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--white);font-family:'Outfit',sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 5rem;
+  background:rgba(10,10,15,0.9);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;letter-spacing:0.02em;
+  background:linear-gradient(135deg,var(--pink),var(--lpu),var(--orange));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);transition:color 0.3s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{
+  padding:0.55rem 1.6rem;border-radius:50px;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  font-size:0.8rem;font-weight:600;color:#fff;
+  transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.nav-cta:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 28px rgba(200,48,79,0.45)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:9rem 2rem 5rem;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 100% 70% at 50% 10%,rgba(109,40,217,0.12) 0%,transparent 65%),
+    radial-gradient(ellipse 60% 50% at 10% 90%,rgba(200,48,79,0.1) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 80%,rgba(245,158,11,0.08) 0%,transparent 60%);
+}
+.hero-noise{
+  position:absolute;inset:0;pointer-events:none;opacity:0.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);
+  background-size:72px 72px;
+}
+.avail-badge{
+  display:inline-flex;align-items:center;gap:0.55rem;
+  padding:0.45rem 1.2rem;
+  border:1px solid rgba(245,158,11,0.35);border-radius:50px;
+  font-size:0.72rem;font-weight:500;color:var(--orange);
+  letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2.2rem;
+  animation:fadeUp 1s ease both;
+}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.35;transform:scale(1.6)}}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.5rem,8vw,7.5rem);
+  font-weight:300;line-height:1.02;letter-spacing:-0.02em;
+  margin-bottom:1.8rem;
+  animation:fadeUp 1s 0.15s ease both;
+}
+.hero h1 strong{font-weight:700}
+.hero h1 em{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--pink),var(--lpu));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:1.05rem;color:var(--muted);max-width:480px;
+  margin:0 auto 3.5rem;font-weight:300;line-height:1.85;
+  animation:fadeUp 1s 0.3s ease both;
+}
+.hero-btns{
+  display:flex;gap:1.1rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp 1s 0.45s ease both;
+}
+.btn-p{
+  display:inline-block;padding:1rem 2.6rem;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  border-radius:50px;font-weight:600;font-size:0.92rem;color:#fff;
+  transition:all 0.45s cubic-bezier(0.34,1.56,0.64,1);
+}
+.btn-p:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 40px rgba(200,48,79,0.42)}
+.btn-o{
+  display:inline-block;padding:1rem 2.6rem;
+  border:1.5px solid rgba(255,255,255,0.16);border-radius:50px;
+  font-weight:500;font-size:0.92rem;color:var(--white);background:transparent;
+  transition:all 0.3s;
+}
+.btn-o:hover{border-color:var(--lpu);color:var(--lpu);background:rgba(167,139,250,0.07);transform:translateY(-2px)}
+.hero-stats{
+  display:flex;gap:4rem;justify-content:center;flex-wrap:wrap;
+  margin-top:5rem;padding-top:4rem;border-top:1px solid var(--border);
+  animation:fadeUp 1s 0.6s ease both;
+}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;line-height:1;
+  background:linear-gradient(135deg,var(--orange),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-lbl{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.14em;margin-top:0.4rem}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+
+/* MARQUEE */
+.mq-wrap{padding:1.3rem 0;background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
+.mq{display:flex;animation:mq 26s linear infinite;white-space:nowrap}
+.mqi{display:inline-flex;align-items:center;gap:3rem;padding:0 3rem;font-size:0.72rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)}
+.mqi::after{content:'✦';color:var(--pink);font-size:0.6rem}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ABOUT */
+#about{background:var(--dark);padding:7rem 5rem}
+.about-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:6rem;align-items:center;max-width:1200px;margin:0 auto}
+.av-wrap{position:relative;width:300px;height:300px;margin:0 auto}
+.av-r1{position:absolute;inset:-22px;border-radius:50%;border:1px dashed rgba(200,48,79,0.22);animation:spin 28s linear infinite}
+.av-r2{position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(109,40,217,0.18);animation:spin 20s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.av-c{width:300px;height:300px;border-radius:50%;background:linear-gradient(135deg,var(--dpink),var(--purple),#12082a);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:700;color:rgba(255,255,255,0.88);border:1px solid rgba(255,255,255,0.08);position:relative;z-index:1}
+.fc{position:absolute;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:0.5rem 0.9rem;font-size:0.72rem;font-weight:600;white-space:nowrap;z-index:2}
+.fc1{top:0;right:-20px;color:var(--orange);border-color:rgba(245,158,11,0.3)}
+.fc2{bottom:30px;left:-45px;color:var(--lpu);border-color:rgba(167,139,250,0.3)}
+.fc3{top:55%;right:-55px;color:var(--pink);border-color:rgba(200,48,79,0.3)}
+.sec-lbl{font-size:0.7rem;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:var(--pink);margin-bottom:0.9rem}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:600;line-height:1.12;margin-bottom:1rem}
+.sec-title span{font-style:italic;background:linear-gradient(135deg,var(--purple),var(--lpu));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.about-desc{font-size:0.96rem;color:var(--muted);line-height:1.9;margin-bottom:1.3rem;font-weight:300}
+.skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin:1.8rem 0}
+.sk{padding:0.58rem 0.9rem;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;font-size:0.78rem;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:0.45rem;transition:all 0.3s}
+.sk::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--pink);flex-shrink:0}
+.sk:hover{border-color:var(--pink);color:var(--white);background:rgba(200,48,79,0.07);transform:translateX(3px)}
+
+/* CLIENTS */
+.clients-bar{padding:3rem 5rem;background:var(--ink);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.clients-lbl{text-align:center;font-size:0.68rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem}
+.clients-row{display:flex;align-items:center;justify-content:center;gap:4rem;flex-wrap:wrap;max-width:1000px;margin:0 auto}
+.cl-item{display:flex;align-items:center;gap:0.65rem;opacity:0.4;transition:opacity 0.3s}
+.cl-item:hover{opacity:1}
+.cl-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;color:#fff;flex-shrink:0}
+.cl-name{font-size:0.82rem;font-weight:600;color:var(--white);letter-spacing:0.04em}
+
+/* PROJECTS */
+#projects{background:var(--ink);padding:7rem 5rem}
+.proj-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4.5rem;flex-wrap:wrap;gap:1.5rem;max-width:1200px;margin-left:auto;margin-right:auto;margin-bottom:4.5rem}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;max-width:1200px;margin:0 auto}
+
+/* CARDS */
+.pc{
+  background:var(--card);border:1px solid var(--border);border-radius:24px;
+  overflow:hidden;cursor:pointer;display:block;color:inherit;
+  transition:all 0.5s cubic-bezier(0.34,1.2,0.64,1);
+}
+.pc:hover{transform:translateY(-8px);border-color:rgba(200,48,79,0.4);box-shadow:0 28px 70px rgba(0,0,0,0.6),0 0 0 1px rgba(200,48,79,0.12)}
+.pc.wide{grid-column:1/-1}
+.pc-thumb{width:100%;overflow:hidden;position:relative}
+.pc-thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 0.6s ease}
+.pc:hover .pc-thumb img{transform:scale(1.04)}
+.pc-thumb.tall{height:340px}
+.pc-thumb.med{height:280px}
+.pc-info{padding:1.8rem}
+.pc-tags{display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.9rem}
+.tag{padding:0.26rem 0.7rem;border-radius:50px;font-size:0.67rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase}
+.tp{background:rgba(200,48,79,0.14);color:var(--pink);border:1px solid rgba(200,48,79,0.22)}
+.tpu{background:rgba(109,40,217,0.14);color:var(--lpu);border:1px solid rgba(109,40,217,0.22)}
+.to{background:rgba(245,158,11,0.14);color:var(--orange);border:1px solid rgba(245,158,11,0.22)}
+.tg{background:rgba(34,197,94,0.12);color:#4ade80;border:1px solid rgba(34,197,94,0.2)}
+.pc-title{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;margin-bottom:0.5rem;line-height:1.2}
+.pc-desc{font-size:0.86rem;color:var(--muted);line-height:1.68;margin-bottom:1.1rem;font-weight:300}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid var(--border)}
+.pc-tools{display:flex;gap:0.4rem;flex-wrap:wrap}
+.tool{font-size:0.68rem;font-weight:500;color:var(--muted);padding:0.2rem 0.55rem;background:rgba(255,255,255,0.04);border-radius:4px;border:1px solid var(--border)}
+.pc-cta{display:flex;align-items:center;gap:0.4rem;font-size:0.8rem;font-weight:600;color:var(--pink);transition:all 0.3s;white-space:nowrap}
+.pc-cta:hover{gap:0.7rem;color:var(--white)}
+.pc-cta svg{transition:transform 0.3s}
+.pc-cta:hover svg{transform:translate(3px,-3px)}
+
+/* EXPERIENCE */
+#experience{background:var(--dark);padding:7rem 5rem}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:3rem;max-width:1200px;margin-left:auto;margin-right:auto;margin-top:3rem}
+.exp-card{padding:2rem;background:var(--card);border:1px solid var(--border);border-radius:16px;position:relative;overflow:hidden;transition:all 0.4s}
+.exp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--purple))}
+.exp-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,0.1)}
+.exp-role{font-size:1rem;font-weight:600;margin-bottom:0.3rem}
+.exp-co{font-size:0.84rem;color:var(--pink);font-weight:500;margin-bottom:0.7rem}
+.exp-desc{font-size:0.83rem;color:var(--muted);line-height:1.75;font-weight:300}
+
+/* PROCESS */
+#process{background:var(--ink);padding:7rem 5rem}
+.proc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3.5rem;max-width:1200px;margin-left:auto;margin-right:auto;margin-top:3.5rem}
+.proc-card{padding:2rem;background:var(--card);border:1px solid var(--border);border-radius:16px;position:relative;overflow:hidden;transition:all 0.4s}
+.proc-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,0.1)}
+.proc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.pr1::before{background:linear-gradient(90deg,var(--pink),var(--dpink))}
+.pr2::before{background:linear-gradient(90deg,var(--purple),var(--lpu))}
+.pr3::before{background:linear-gradient(90deg,var(--orange),#fbbf24)}
+.proc-n{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;color:rgba(255,255,255,0.05);position:absolute;top:0.6rem;right:1.2rem;line-height:1}
+.proc-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.2rem}
+.pr1 .proc-icon{background:rgba(200,48,79,0.14)}
+.pr2 .proc-icon{background:rgba(109,40,217,0.14)}
+.pr3 .proc-icon{background:rgba(245,158,11,0.14)}
+.proc-card h3{font-size:1.05rem;font-weight:600;margin-bottom:0.5rem}
+.proc-card p{font-size:0.83rem;color:var(--muted);line-height:1.75;font-weight:300}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--dark);padding:7rem 5rem}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3.5rem;max-width:1200px;margin-left:auto;margin-right:auto;margin-top:3.5rem}
+.tc{padding:2rem;background:var(--card);border:1px solid var(--border);border-radius:16px;transition:all 0.35s}
+.tc:hover{transform:translateY(-4px);border-color:rgba(200,48,79,0.3)}
+.stars{color:var(--orange);font-size:0.78rem;letter-spacing:0.1em;margin-bottom:0.6rem}
+.qm{font-family:'Cormorant Garamond',serif;font-size:3.5rem;line-height:0.8;color:var(--pink);opacity:0.35;margin-bottom:0.4rem}
+.tt{font-size:0.86rem;color:var(--muted);line-height:1.82;margin-bottom:1.5rem;font-weight:300}
+.ta{display:flex;align-items:center;gap:0.8rem;padding-top:1rem;border-top:1px solid var(--border)}
+.tav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.78rem;color:#fff;flex-shrink:0}
+.tn{font-size:0.84rem;font-weight:600}
+.tr{font-size:0.72rem;color:var(--muted)}
+
+/* CONTACT */
+#contact{background:var(--ink);padding:7rem 5rem;text-align:center}
+.contact-inner{max-width:640px;margin:0 auto}
+.contact-sub{font-size:1.05rem;color:var(--muted);line-height:1.85;margin-bottom:2.5rem;font-weight:300}
+.c-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.c-link{display:flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:50px;font-size:0.82rem;font-weight:500;color:var(--muted);transition:all 0.3s}
+.c-link:hover{color:var(--white);border-color:var(--pink);background:rgba(200,48,79,0.09);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:var(--ink);padding:2.2rem 5rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);flex-wrap:wrap;gap:1rem}
+footer p{font-size:0.77rem;color:var(--muted)}
+.fl{display:flex;gap:1.5rem}
+.fl a{font-size:0.77rem;color:var(--muted);transition:color 0.3s}
+.fl a:hover{color:var(--white)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.8s cubic-bezier(0.22,1,0.36,1),transform 0.8s cubic-bezier(0.22,1,0.36,1)}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}.nav-links{display:none}
+  #about,#projects,#experience,#process,#testimonials,#contact{padding:4rem 1.5rem}
+  .clients-bar{padding:2rem 1.5rem}
+  .about-grid,.proj-grid,.exp-grid,.proc-grid,.testi-grid{grid-template-columns:1fr}
+  .pc.wide{grid-column:auto}.av-wrap{display:none}
+  footer{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Zuhha Zahid</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:zohhazahid@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-grid"></div>
+  <div class="avail-badge"><div class="avail-dot"></div>Available for new projects</div>
+  <h1><strong>Zuhha</strong> Zahid<br><em>UI/UX Designer</em></h1>
+  <p class="hero-sub">Crafting thoughtful, human-centred digital experiences — from discovery to pixel-perfect delivery.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-p">View My Work</a>
+    <a href="#contact" class="btn-o">Let's Talk</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">3+</div><div class="stat-lbl">Projects</div></div>
+    <div><div class="stat-num">4+</div><div class="stat-lbl">Companies</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-lbl">Satisfaction</div></div>
+    <div><div class="stat-num">2+</div><div class="stat-lbl">Years Experience</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq">
+    <span class="mqi">Figma</span><span class="mqi">User Research</span><span class="mqi">Wireframing</span><span class="mqi">Prototyping</span><span class="mqi">Design Systems</span><span class="mqi">Adobe XD</span><span class="mqi">Usability Testing</span><span class="mqi">Brand Identity</span><span class="mqi">Adobe Photoshop</span><span class="mqi">CRO Design</span><span class="mqi">CapCut</span><span class="mqi">Information Architecture</span>
+    <span class="mqi">Figma</span><span class="mqi">User Research</span><span class="mqi">Wireframing</span><span class="mqi">Prototyping</span><span class="mqi">Design Systems</span><span class="mqi">Adobe XD</span><span class="mqi">Usability Testing</span><span class="mqi">Brand Identity</span><span class="mqi">Adobe Photoshop</span><span class="mqi">CRO Design</span><span class="mqi">CapCut</span><span class="mqi">Information Architecture</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="av-wrap">
+        <div class="av-r1"></div><div class="av-r2"></div>
+        <div class="av-c">ZZ</div>
+        <div class="fc fc1">✦ Figma Expert</div>
+        <div class="fc fc2">⬡ Design Systems</div>
+        <div class="fc fc3">▲ UX Research</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="sec-lbl">About Me</div>
+      <h2 class="sec-title">Tech-driven designer with a focus on <span>creativity</span></h2>
+      <p class="about-desc">Hi! I'm Zuhha, a UI/UX Designer passionate about crafting thoughtful product designs. I prioritise client collaboration and open communication throughout every project.</p>
+      <p class="about-desc">I'm flexible with time zone communications and always keep my designs current — from early-stage wireframing and prototyping to final handoff.</p>
+      <div class="skills-wrap">
+        <div class="sk">Figma & Adobe XD</div><div class="sk">User Research & Testing</div>
+        <div class="sk">Wireframing & Prototyping</div><div class="sk">Design Systems</div>
+        <div class="sk">Adobe Photoshop</div><div class="sk">Brand Identity</div>
+        <div class="sk">CRO Focused Design</div><div class="sk">CapCut Video Editing</div>
+      </div>
+      <a href="mailto:zohhazahid@gmail.com" class="btn-p">Get In Touch →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<div class="clients-bar reveal">
+  <div class="clients-lbl">Companies & clients I've worked with</div>
+  <div class="clients-row">
+    <div class="cl-item"><div class="cl-icon" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)">G</div><span class="cl-name">Grew Studio</span></div>
+    <div class="cl-item"><div class="cl-icon" style="background:linear-gradient(135deg,#c8304f,#9e1f3a)">S</div><span class="cl-name">Shispare</span></div>
+    <div class="cl-item"><div class="cl-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)">C</div><span class="cl-name">The Cotton London</span></div>
+    <div class="cl-item"><div class="cl-icon" style="background:linear-gradient(135deg,#e879f9,#7c3aed)">A</div><span class="cl-name">Ardonyx</span></div>
+    <div class="cl-item"><div class="cl-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">K</div><span class="cl-name">KiKi Designs</span></div>
+    <div class="cl-item"><div class="cl-icon" style="background:linear-gradient(135deg,#78716c,#57534e)">97</div><span class="cl-name">Ninety Seven Coffee</span></div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="proj-header reveal">
+    <div>
+      <div class="sec-lbl">Selected Work</div>
+      <h2 class="sec-title">A small selection of<br><span>recent projects</span></h2>
+    </div>
+    <p style="color:var(--muted);max-width:280px;font-size:0.86rem;line-height:1.75;font-weight:300">Each project showcases a unique design approach with full UX process documentation. Click to explore.</p>
+  </div>
+
+  <div class="proj-grid">
+
+    <!-- KIKI -->
+    <a href="kiki.html" class="pc wide reveal">
+      <div class="pc-thumb tall" style="background:linear-gradient(160deg,#f9f3ec,#e8ddd0);display:flex;align-items:center;justify-content:center;overflow:hidden">
+        <!-- KiKi preview - warm editorial style matching actual design -->
+        <div style="width:100%;height:100%;position:relative;overflow:hidden">
+          <!-- Top nav bar -->
+          <div style="position:absolute;top:0;left:0;right:0;padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(249,243,236,0.95);border-bottom:1px solid rgba(180,160,130,0.2);z-index:2">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#4a3728;letter-spacing:0.1em">KiKi</div>
+            <div style="display:flex;gap:1.5rem">
+              <span style="font-size:0.6rem;color:#8b7355;font-weight:500;letter-spacing:0.1em;text-transform:uppercase">About</span>
+              <span style="font-size:0.6rem;color:#8b7355;font-weight:500;letter-spacing:0.1em;text-transform:uppercase">Services</span>
+              <span style="font-size:0.6rem;color:#8b7355;font-weight:500;letter-spacing:0.1em;text-transform:uppercase">Projects</span>
+              <span style="font-size:0.6rem;color:#8b7355;font-weight:500;letter-spacing:0.1em;text-transform:uppercase">Contact</span>
+            </div>
+          </div>
+          <!-- Hero section -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;height:100%;padding-top:60px">
+            <div style="padding:2.5rem 2rem;background:#f9f3ec;display:flex;flex-direction:column;justify-content:center">
+              <div style="font-size:0.55rem;color:#b8997a;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.6rem">Interior Design Studio</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:#3d2c1e;line-height:1.15;margin-bottom:0.8rem">Feel good spaces,<br><em style="color:#b8997a">feel good you.</em></div>
+              <div style="font-size:0.6rem;color:#8b7355;line-height:1.7;margin-bottom:1rem;font-weight:300">We create interiors that reflect your personality and lifestyle — beautiful, functional spaces you'll love coming home to.</div>
+              <div style="display:flex;gap:0.6rem">
+                <div style="padding:0.4rem 1rem;background:#3d2c1e;border-radius:50px;font-size:0.5rem;color:#fff;font-weight:600">Book Consultation</div>
+                <div style="padding:0.4rem 1rem;border:1px solid rgba(61,44,30,0.3);border-radius:50px;font-size:0.5rem;color:#3d2c1e">View Projects</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:#e8ddd0">
+              <div style="background:linear-gradient(135deg,#d4c5b0,#c8b89a);display:flex;align-items:center;justify-content:center;font-size:2rem">🛋</div>
+              <div style="background:linear-gradient(135deg,#c8b89a,#b8a888);display:flex;align-items:center;justify-content:center;font-size:2rem">🪑</div>
+              <div style="background:linear-gradient(135deg,#e0d5c5,#d4c5b0);display:flex;align-items:center;justify-content:center;font-size:2rem">🏠</div>
+              <div style="background:linear-gradient(135deg,#b8a888,#a89878);display:flex;align-items:center;justify-content:center;font-size:2rem">🖼</div>
+            </div>
+          </div>
+          <!-- Services strip -->
+          <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(61,44,30,0.9);padding:0.6rem 2rem;display:flex;gap:2rem">
+            <span style="font-size:0.48rem;color:#d4c5b0;text-transform:uppercase;letter-spacing:0.12em;font-weight:500">Interior Design</span>
+            <span style="font-size:0.48rem;color:rgba(212,197,176,0.5)">·</span>
+            <span style="font-size:0.48rem;color:#d4c5b0;text-transform:uppercase;letter-spacing:0.12em;font-weight:500">Art Curation</span>
+            <span style="font-size:0.48rem;color:rgba(212,197,176,0.5)">·</span>
+            <span style="font-size:0.48rem;color:#d4c5b0;text-transform:uppercase;letter-spacing:0.12em;font-weight:500">E-Designs</span>
+            <span style="font-size:0.48rem;color:rgba(212,197,176,0.5)">·</span>
+            <span style="font-size:0.48rem;color:#d4c5b0;text-transform:uppercase;letter-spacing:0.12em;font-weight:500">Project Management</span>
+            <span style="font-size:0.48rem;color:rgba(212,197,176,0.5)">·</span>
+            <span style="font-size:0.48rem;color:#d4c5b0;text-transform:uppercase;letter-spacing:0.12em;font-weight:500">Supermarché</span>
+          </div>
+        </div>
+      </div>
+      <div class="pc-info">
+        <div class="pc-tags"><span class="tag to">Interior Design</span><span class="tag tp">Web Design</span><span class="tag tpu">Brand & UX</span></div>
+        <h3 class="pc-title">KiKi Designs — Interior Design Studio</h3>
+        <p class="pc-desc">A full-service interior design studio website with warm editorial aesthetics. Covers the complete client journey from discovery to booking — with 10 unique pages including services, art curation, e-designs, and project showcase.</p>
+        <div class="pc-foot">
+          <div class="pc-tools"><span class="tool">Figma</span><span class="tool">Adobe XD</span><span class="tool">Adobe PS</span></div>
+          <span class="pc-cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <!-- TUMMYRIC -->
+    <a href="tummyric.html" class="pc reveal">
+      <div class="pc-thumb med" style="background:#fdf3e0;overflow:hidden;display:flex;align-items:center;justify-content:center">
+        <div style="width:100%;height:100%;position:relative">
+          <!-- Phone mockup inside yellow/cream bg -->
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#fdf3e0,#fce8b2);display:flex;align-items:center;justify-content:center;gap:1rem;padding:1rem">
+            <!-- Phone 1 - splash -->
+            <div style="width:90px;background:#1a1a1a;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.3);flex-shrink:0">
+              <div style="height:6px;background:#111;border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:center"><div style="width:24px;height:3px;background:#222;border-radius:2px"></div></div>
+              <div style="background:linear-gradient(160deg,#1a1a0a,#2d2400);padding:0.6rem;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+                <div style="font-size:1.4rem;margin-bottom:0.3rem">🍳</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-size:0.75rem;font-weight:700;color:#f5c842;letter-spacing:0.06em">tummyric</div>
+                <div style="font-size:0.35rem;color:rgba(245,200,66,0.6);margin-top:0.15rem;letter-spacing:0.08em">MEAL PLANNING</div>
+                <div style="margin-top:0.5rem;width:100%;background:#f5c842;border-radius:6px;padding:0.25rem;text-align:center;font-size:0.38rem;font-weight:700;color:#1a1a0a">Get Started</div>
+              </div>
+            </div>
+            <!-- Phone 2 - home (main) -->
+            <div style="width:110px;background:#1a1a1a;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.4);transform:translateY(-8px);flex-shrink:0">
+              <div style="height:7px;background:#111;display:flex;align-items:center;justify-content:center"><div style="width:28px;height:3px;background:#222;border-radius:2px"></div></div>
+              <div style="background:#fff8e8;padding:0.5rem;height:158px;overflow:hidden">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem">
+                  <div style="font-size:0.45rem;font-weight:700;color:#1a1a0a">Good morning, Zuhha 👋</div>
+                  <div style="width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#f5c842,#e8940a)"></div>
+                </div>
+                <div style="background:linear-gradient(135deg,#f5c842,#e8940a);border-radius:8px;padding:0.4rem;margin-bottom:0.3rem">
+                  <div style="font-size:0.42rem;font-weight:700;color:#1a1a0a">Today's Meal Plan</div>
+                  <div style="display:flex;gap:0.2rem;margin-top:0.2rem">
+                    <div style="flex:1;background:rgba(255,255,255,0.4);border-radius:4px;padding:0.2rem;text-align:center;font-size:0.36rem;color:#1a1a0a;font-weight:600">B 🥑</div>
+                    <div style="flex:1;background:rgba(255,255,255,0.4);border-radius:4px;padding:0.2rem;text-align:center;font-size:0.36rem;color:#1a1a0a;font-weight:600">L 🥗</div>
+                    <div style="flex:1;background:rgba(255,255,255,0.4);border-radius:4px;padding:0.2rem;text-align:center;font-size:0.36rem;color:#1a1a0a;font-weight:600">D 🍝</div>
+                  </div>
+                </div>
+                <div style="font-size:0.4rem;font-weight:600;color:#1a1a0a;margin-bottom:0.2rem;text-transform:uppercase;letter-spacing:0.08em">Trending Recipes</div>
+                <div style="display:flex;gap:0.25rem">
+                  <div style="flex:1;background:linear-gradient(135deg,rgba(245,200,66,0.2),rgba(232,148,10,0.15));border-radius:5px;padding:0.3rem;text-align:center;font-size:0.9rem;border:1px solid rgba(245,200,66,0.3)">🍜</div>
+                  <div style="flex:1;background:linear-gradient(135deg,rgba(220,38,38,0.15),rgba(185,28,28,0.1));border-radius:5px;padding:0.3rem;text-align:center;font-size:0.9rem;border:1px solid rgba(220,38,38,0.2)">🍕</div>
+                  <div style="flex:1;background:linear-gradient(135deg,rgba(34,197,94,0.15),rgba(22,163,74,0.1));border-radius:5px;padding:0.3rem;text-align:center;font-size:0.9rem;border:1px solid rgba(34,197,94,0.2)">🥗</div>
+                </div>
+              </div>
+            </div>
+            <!-- Phone 3 - recipe -->
+            <div style="width:90px;background:#1a1a1a;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.3);flex-shrink:0">
+              <div style="height:6px;background:#111;border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:center"><div style="width:24px;height:3px;background:#222;border-radius:2px"></div></div>
+              <div style="background:#fff8e8;padding:0.5rem;height:130px">
+                <div style="height:40px;background:linear-gradient(135deg,rgba(245,200,66,0.3),rgba(232,148,10,0.2));border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:0.3rem">🍝</div>
+                <div style="font-size:0.42rem;font-weight:700;color:#1a1a0a;margin-bottom:0.15rem">Pasta Carbonara</div>
+                <div style="font-size:0.35rem;color:#666;margin-bottom:0.3rem">⏱ 25 min · 450 cal</div>
+                <div style="display:flex;gap:0.2rem">
+                  <div style="flex:1;background:#f5c842;border-radius:4px;padding:0.2rem;text-align:center;font-size:0.38rem;font-weight:700;color:#1a1a0a">Save</div>
+                  <div style="flex:1;border:1px solid #f5c842;border-radius:4px;padding:0.2rem;text-align:center;font-size:0.38rem;color:#e8940a">Plan</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pc-info">
+        <div class="pc-tags"><span class="tag to">Meal Planning</span><span class="tag tp">Mobile App</span><span class="tag tg">iOS & Android</span></div>
+        <h3 class="pc-title">Tummyric — Meal Planning App</h3>
+        <p class="pc-desc">A personalised meal planning app with rich food discovery, weekly planners, grocery lists, and calorie tracking. Warm golden palette with appetite-driven visuals across 30+ screens.</p>
+        <div class="pc-foot">
+          <div class="pc-tools"><span class="tool">Figma</span><span class="tool">Adobe XD</span><span class="tool">Adobe PS</span></div>
+          <span class="pc-cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+    <!-- NINETY SEVEN COFFEE -->
+    <a href="ninetyseven.html" class="pc reveal">
+      <div class="pc-thumb med" style="background:#1a1612;overflow:hidden;display:flex;align-items:center;justify-content:center">
+        <div style="width:100%;height:100%;position:relative;background:linear-gradient(160deg,#1a1612,#2a2018)">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1.2rem;padding:1rem">
+            <!-- Splash phone -->
+            <div style="width:88px;background:#0f0d0a;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.5);flex-shrink:0">
+              <div style="height:6px;background:#0a0806;display:flex;align-items:center;justify-content:center"><div style="width:24px;height:3px;background:#111;border-radius:2px"></div></div>
+              <div style="height:130px;background:linear-gradient(160deg,#0f0d0a,#1a1410);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0.5rem">
+                <div style="font-size:1.5rem;margin-bottom:0.3rem">☕</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-size:0.8rem;font-weight:600;color:#c4a882;letter-spacing:0.06em">Ninety Seven</div>
+                <div style="font-size:0.35rem;color:rgba(196,168,130,0.5);letter-spacing:0.12em;text-transform:uppercase;margin-top:2px">Coffee Co.</div>
+                <div style="font-size:0.38rem;color:rgba(196,168,130,0.6);text-align:center;line-height:1.4;margin-top:0.3rem">Making your days with our coffee</div>
+                <div style="margin-top:0.5rem;background:#c4a882;border-radius:6px;padding:0.22rem 0.6rem;font-size:0.38rem;font-weight:700;color:#0f0d0a">Order Now</div>
+              </div>
+            </div>
+            <!-- Main phone -->
+            <div style="width:110px;background:#0f0d0a;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.6);transform:translateY(-8px);flex-shrink:0;border:1px solid rgba(196,168,130,0.15)">
+              <div style="height:7px;background:#0a0806;display:flex;align-items:center;justify-content:center"><div style="width:28px;height:3px;background:#111;border-radius:2px"></div></div>
+              <div style="height:158px;background:#f5f0ea;padding:0.5rem;overflow:hidden">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem">
+                  <div><div style="font-size:0.4rem;color:#9c8c7c">Good morning</div><div style="font-size:0.52rem;font-weight:700;color:#1a1410">Zuhha ☕</div></div>
+                  <div style="width:16px;height:16px;border-radius:50%;background:#c4a882"></div>
+                </div>
+                <div style="display:flex;gap:0.3rem;margin-bottom:0.3rem;overflow:hidden">
+                  <div style="flex:1;background:linear-gradient(135deg,rgba(196,168,130,0.2),rgba(160,130,90,0.1));border:1px solid rgba(196,168,130,0.3);border-radius:6px;padding:0.3rem;text-align:center">
+                    <div style="font-size:0.9rem">☕</div>
+                    <div style="font-size:0.38rem;color:#3d3020;font-weight:600">Americano</div>
+                    <div style="font-size:0.35rem;color:#9c8c7c">€3.00</div>
+                  </div>
+                  <div style="flex:1;background:linear-gradient(135deg,rgba(196,168,130,0.15),rgba(160,130,90,0.08));border:1px solid rgba(196,168,130,0.2);border-radius:6px;padding:0.3rem;text-align:center">
+                    <div style="font-size:0.9rem">🥛</div>
+                    <div style="font-size:0.38rem;color:#3d3020;font-weight:600">Flat White</div>
+                    <div style="font-size:0.35rem;color:#9c8c7c">€3.50</div>
+                  </div>
+                  <div style="flex:1;background:linear-gradient(135deg,rgba(196,168,130,0.15),rgba(160,130,90,0.08));border:1px solid rgba(196,168,130,0.2);border-radius:6px;padding:0.3rem;text-align:center">
+                    <div style="font-size:0.9rem">🍵</div>
+                    <div style="font-size:0.38rem;color:#3d3020;font-weight:600">Cappuccino</div>
+                    <div style="font-size:0.35rem;color:#9c8c7c">€3.20</div>
+                  </div>
+                </div>
+                <div style="background:linear-gradient(135deg,#c4a882,#a8886a);border-radius:6px;padding:0.3rem;text-align:center;font-size:0.42rem;font-weight:700;color:#fff;margin-top:auto">Track My Order →</div>
+              </div>
+            </div>
+            <!-- Rewards phone -->
+            <div style="width:88px;background:#0f0d0a;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.5);flex-shrink:0">
+              <div style="height:6px;background:#0a0806;display:flex;align-items:center;justify-content:center"><div style="width:24px;height:3px;background:#111;border-radius:2px"></div></div>
+              <div style="height:130px;background:#f5f0ea;padding:0.5rem;overflow:hidden">
+                <div style="font-size:0.45rem;font-weight:700;color:#3d3020;margin-bottom:0.3rem">Rewards</div>
+                <div style="background:linear-gradient(135deg,#c4a882,#a8886a);border-radius:6px;padding:0.4rem;text-align:center;margin-bottom:0.3rem">
+                  <div style="font-size:0.7rem;font-weight:700;color:#fff">2,250</div>
+                  <div style="font-size:0.36rem;color:rgba(255,255,255,0.8)">Points</div>
+                </div>
+                <div style="font-size:0.38rem;color:#9c8c7c;line-height:1.4">Redeem for free coffee or discounts</div>
+                <div style="margin-top:0.3rem;background:rgba(196,168,130,0.15);border:1px solid rgba(196,168,130,0.3);border-radius:4px;padding:0.2rem;text-align:center;font-size:0.38rem;color:#c4a882;font-weight:600">Redeem →</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pc-info">
+        <div class="pc-tags"><span class="tag tpu">Coffee Delivery</span><span class="tag tp">Mobile App</span><span class="tag tg">iOS</span></div>
+        <h3 class="pc-title">Ninety Seven Coffee — Delivery App</h3>
+        <p class="pc-desc">A premium coffee ordering and delivery app with real-time tracking, rewards system, in-app chat, call support, and a minimal warm aesthetic matching the brand's artisan identity.</p>
+        <div class="pc-foot">
+          <div class="pc-tools"><span class="tool">Figma</span><span class="tool">Prototyping</span><span class="tool">Adobe PS</span></div>
+          <span class="pc-cta">View Case Study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div style="text-align:center;max-width:500px;margin:0 auto 1rem" class="reveal">
+    <div class="sec-lbl">Work Experience</div>
+    <h2 class="sec-title">Where I've <span>made impact</span></h2>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card reveal"><div class="exp-role">Senior UI/UX Designer</div><div class="exp-co">Grew Studio</div><p class="exp-desc">Designed products for clients with special focus on CRO. Implemented UX Research and showed proficiency in wireframing, prototyping, and building comprehensive case studies.</p></div>
+    <div class="exp-card reveal"><div class="exp-role">Freelance Product Designer</div><div class="exp-co">Independent</div><p class="exp-desc">Led design and development of full products from initial concept to deployment, handling multiple freelance product and web design projects end-to-end.</p></div>
+    <div class="exp-card reveal"><div class="exp-role">UI/UX Design Apprentice</div><div class="exp-co">Shispare</div><p class="exp-desc">Designed websites, mobile apps, social media posts using UX research, personas, and user stories while collaborating with diverse cross-functional teams.</p></div>
+    <div class="exp-card reveal"><div class="exp-role">Junior Graphic Designer</div><div class="exp-co">The Cotton London</div><p class="exp-desc">Provided campaign ideas, made strategic business plans, managed graphical work, and personally led team to execute business plan goals.</p></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div style="text-align:center;max-width:520px;margin:0 auto 1rem" class="reveal">
+    <div class="sec-lbl">My Approach</div>
+    <h2 class="sec-title">How I <span>design</span></h2>
+  </div>
+  <div class="proc-grid">
+    <div class="proc-card pr1 reveal"><div class="proc-n">01</div><div class="proc-icon">🔍</div><h3>Planning & Strategy</h3><p>Define your product's goals, audience, and key features — focusing on user flows, structure, and information architecture to create a seamless experience.</p></div>
+    <div class="proc-card pr2 reveal"><div class="proc-n">02</div><div class="proc-icon">✏️</div><h3>Design & Prototyping</h3><p>Wireframes, mockups, and interactive prototypes. Through user testing and iteration I ensure the design meets real user needs and business goals.</p></div>
+    <div class="proc-card pr3 reveal"><div class="proc-n">03</div><div class="proc-icon">🚀</div><h3>Handoff & Implementation</h3><p>Collaborate with developers ensuring the design is built accurately, providing all assets and guidance for a smooth, successful launch.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div style="text-align:center;max-width:460px;margin:0 auto 1rem" class="reveal">
+    <div class="sec-lbl">Testimonials</div>
+    <h2 class="sec-title">Kind words from <span>satisfied clients</span></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="tc reveal"><div class="stars">★★★★★</div><div class="qm">"</div><p class="tt">Zuhha has shown strong performance in designing and optimising digital experiences. She created user-friendly interfaces, improving UX and positively impacting our digital presence. Skilled and dependable — recommended for any senior UI/UX role.</p><div class="ta"><div class="tav" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)">AK</div><div><div class="tn">Adam Oliver Kollar</div><div class="tr">CEO – Grew Studio</div></div></div></div>
+    <div class="tc reveal"><div class="stars">★★★★★</div><div class="qm">"</div><p class="tt">Zuhha did a great job. She got it over in half the time I was expecting. I asked about small revisions and they were completed the same day. Quality and communication were all 5 star. I will definitely use her again!</p><div class="ta"><div class="tav" style="background:linear-gradient(135deg,#f59e0b,#c8304f)">JC</div><div><div class="tn">Jason Cossetti</div><div class="tr">CEO – Colfax Group Real Estate</div></div></div></div>
+    <div class="tc reveal"><div class="stars">★★★★★</div><div class="qm">"</div><p class="tt">My team worked with Zuhha on our website and her communication was excellent from start to finish. Attentive, quick to respond, and always kept us in the loop. Passionate and dedicated to delivering exactly what we needed.</p><div class="ta"><div class="tav" style="background:linear-gradient(135deg,#c8304f,#6d28d9)">SA</div><div><div class="tn">Sporisi Alexandru</div><div class="tr">CEO – Ardonyx</div></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="sec-lbl">Let's Work Together</div>
+    <h2 class="sec-title">Ready to transform your <span>vision into reality?</span></h2>
+    <p class="contact-sub">Reach out today and let's discuss how I can help you achieve your goals. I'm flexible with time zones and always happy to jump on a call.</p>
+    <a href="mailto:zohhazahid@gmail.com" class="btn-p" style="font-size:1rem;padding:1.1rem 2.8rem">Let's get in touch →</a>
+    <div class="c-links">
+      <a href="mailto:zohhazahid@gmail.com" class="c-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        zohhazahid@gmail.com
+      </a>
+      <a href="#" class="c-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="#" class="c-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        Behance
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo" style="font-size:1.3rem">Zuhha Zahid</div>
+  <p>© 2025 Zuhha Zahid · UI/UX Designer · Based in Lahore, Pakistan</p>
+  <div class="fl"><a href="#about">About</a><a href="#projects">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}})});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
